@@ -1,0 +1,479 @@
+Cell 2 STREAM:
+  WARNING: The scripts f2py.exe and numpy-config.exe are installed in 'C:\Users\kaptu\AppData\Local\Python\pythoncore-3.14-64\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts fonttools.exe, pyftmerge.exe, pyftsubset.exe and ttx.exe are installed in 'C:\Users\kaptu\AppData\Local\Python\pythoncore-3.14-64\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+[notice] A new release of pip is available: 25.3 -> 26.1.2
+[notice] To update, run: C:\Users\kaptu\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install --upgrade pip
+
+
+Cell 3 STREAM:
+✅ Wszystkie biblioteki załadowane pomyślnie!
+   Scikit-learn: 1.9.0
+   Pandas:       3.0.3
+   NumPy:        2.4.6
+
+
+Cell 5 STREAM:
+📊 Załadowano dane:
+   Czerwone wino:   1599 próbek
+   Białe wino:      4898 próbek
+   Łącznie:         6497 próbek
+   Liczba cech:    11 (+ typ wina + jakość)
+
+
+Cell 6 STREAM:
+=== Pierwsze 5 wierszy ===
+
+
+Cell 6 RESULT:
+   fixed acidity  volatile acidity  citric acid  residual sugar  chlorides  \
+0            7.4              0.70         0.00             1.9      0.076   
+1            7.8              0.88         0.00             2.6      0.098   
+2            7.8              0.76         0.04             2.3      0.092   
+3           11.2              0.28         0.56             1.9      0.075   
+4            7.4              0.70         0.00             1.9      0.076   
+
+   free sulfur dioxide  total sulfur dioxide  density    pH  sulphates  \
+0                 11.0                  34.0   0.9978  3.51       0.56   
+1                 25.0                  67.0   0.9968  3.20       0.68   
+2                 15.0                  54.0   0.9970  3.26       0.65   
+3                 17.0                  60.0   0.9980  3.16       0.58   
+4                 11.0                  34.0   0.9978  3.51       0.56   
+
+   alcohol  quality wine_type  
+0      9.4        5       red  
+1      9.8        5       red  
+2      9.8        5       red  
+3      9.8        6       red  
+4      9.4        5       red  
+
+Cell 6 STREAM:
+
+=== Informacje o zbiorze ===
+<class 'pandas.DataFrame'>
+RangeIndex: 6497 entries, 0 to 6496
+Data columns (total 13 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   fixed acidity         6497 non-null   float64
+ 1   volatile acidity      6497 non-null   float64
+ 2   citric acid           6497 non-null   float64
+ 3   residual sugar        6497 non-null   float64
+ 4   chlorides             6497 non-null   float64
+ 5   free sulfur dioxide   6497 non-null   float64
+ 6   total sulfur dioxide  6497 non-null   float64
+ 7   density               6497 non-null   float64
+ 8   pH                    6497 non-null   float64
+ 9   sulphates             6497 non-null   float64
+ 10  alcohol               6497 non-null   float64
+ 11  quality               6497 non-null   int64  
+ 12  wine_type             6497 non-null   str    
+dtypes: float64(11), int64(1), str(1)
+memory usage: 660.0 KB
+
+=== Brakujące wartości ===
+✅ Brak brakujących wartości!
+
+
+Cell 7 STREAM:
+=== Statystyki opisowe (cechy numeryczne) ===
+
+
+Cell 7 RESULT:
+                       count     mean     std    min     25%      50%  \
+fixed acidity         6497.0    7.215   1.296  3.800   6.400    7.000   
+volatile acidity      6497.0    0.340   0.165  0.080   0.230    0.290   
+citric acid           6497.0    0.319   0.145  0.000   0.250    0.310   
+residual sugar        6497.0    5.443   4.758  0.600   1.800    3.000   
+chlorides             6497.0    0.056   0.035  0.009   0.038    0.047   
+free sulfur dioxide   6497.0   30.525  17.749  1.000  17.000   29.000   
+total sulfur dioxide  6497.0  115.745  56.522  6.000  77.000  118.000   
+density               6497.0    0.995   0.003  0.987   0.992    0.995   
+pH                    6497.0    3.219   0.161  2.720   3.110    3.210   
+sulphates             6497.0    0.531   0.149  0.220   0.430    0.510   
+alcohol               6497.0   10.492   1.193  8.000   9.500   10.300   
+quality               6497.0    5.818   0.873  3.000   5.000    6.000   
+
+                          75%      max  
+fixed acidity           7.700   15.900  
+volatile acidity        0.400    1.580  
+citric acid             0.390    1.660  
+residual sugar          8.100   65.800  
+chlorides               0.065    0.611  
+free sulfur dioxide    41.000  289.000  
+total sulfur dioxide  156.000  440.000  
+density                 0.997    1.039  
+pH                      3.320    4.010  
+sulphates               0.600    2.000  
+alcohol                11.300   14.900  
+quality                 6.000    9.000  
+
+Cell 8 RESULT:
+<Figure size 1560x480 with 2 Axes>
+
+Cell 8 STREAM:
+
+Zakres ocen: 3 – 9
+Średnia ocena: 5.82
+
+
+Cell 10 RESULT:
+<Figure size 1440x1080 with 2 Axes>
+
+Cell 10 STREAM:
+
+=== Korelacja cech z oceną jakości ===
+  alcohol                        +0.444  ████████
+  density                        -0.306  ██████
+  volatile acidity               -0.266  █████
+  chlorides                      -0.201  ████
+  citric acid                    +0.086  █
+  fixed acidity                  -0.077  █
+  free sulfur dioxide            +0.055  █
+  total sulfur dioxide           -0.041  
+  sulphates                      +0.038  
+  residual sugar                 -0.037  
+  pH                             +0.020  
+
+
+Cell 11 RESULT:
+<Figure size 1920x840 with 8 Axes>
+
+Cell 12 RESULT:
+<Figure size 1680x1080 with 4 Axes>
+
+Cell 14 STREAM:
+=== Podział na klasy (klasyfikacja binarna) ===
+  Próg: jakość >= 6 → klasa 1 ("dobre wino")
+  Próg: jakość <  6 → klasa 0 ("słabe wino")
+
+  Klasa 0 (słabe):   2384 (36.7%)
+  Klasa 1 (dobre):   4113 (63.3%)
+
+
+Cell 14 RESULT:
+<Figure size 600x480 with 1 Axes>
+
+Cell 15 STREAM:
+✅ Inżynieria cech zakończona. Nowe cechy:
+   + wine_type_enc
+   + free_to_total_sulfur
+   + sugar_to_alcohol
+   + total_acidity
+   + alcohol_sulphates
+
+
+Cell 16 STREAM:
+Próbki przed usunięciem outlierów: 6497
+Próbki po usunięciu outlierów:     6193
+Usunięto:                          304 (4.68%)
+
+
+Cell 17 STREAM:
+=== Podział zbioru danych ===
+  Cechy:          16
+  Trening:         4337 próbek  (70.0%)
+  Walidacja:        927 próbek  (15.0%)
+  Test:             929 próbek  (15.0%)
+
+  Klasy w treningu: [1558 2779]
+  Klasy w teście:   [334 595]
+
+✅ Normalizacja: StandardScaler (fit na treningu, transform na pozostałych)
+
+Cechy użyte do trenowania:
+   1. fixed acidity
+   2. volatile acidity
+   3. citric acid
+   4. residual sugar
+   5. chlorides
+   6. free sulfur dioxide
+   7. total sulfur dioxide
+   8. density
+   9. pH
+  10. sulphates
+  11. alcohol
+  12. wine_type_enc
+  13. free_to_total_sulfur
+  14. sugar_to_alcohol
+  15. total_acidity
+  16. alcohol_sulphates
+
+
+Cell 19 STREAM:
+=== Model bazowy MLP ===
+Architektura: 2 warstwy ukryte (100, 50 neuronów), ReLU, Adam
+
+
+
+Cell 19 STREAM:
+Iteracje do zbieżności: 72
+Dokładność (trening):   0.8310
+Dokładność (walidacja): 0.7702
+F1-score (walidacja):   0.7687
+
+Raport klasyfikacji (walidacja):
+              precision    recall  f1-score   support
+
+   Słabe (0)       0.69      0.65      0.67       333
+   Dobre (1)       0.81      0.84      0.82       594
+
+    accuracy                           0.77       927
+   macro avg       0.75      0.74      0.75       927
+weighted avg       0.77      0.77      0.77       927
+
+
+
+Cell 20 RESULT:
+<Figure size 1680x600 with 3 Axes>
+
+Cell 22 STREAM:
+=== Eksperyment 1: Wpływ architektury sieci ===
+(walidacja krzyżowa 5-fold na zbiorze treningowym)
+
+
+
+Cell 22 STREAM:
+  (50,)                     | ACC: 0.7544 ± 0.0210
+
+
+Cell 22 STREAM:
+  (100,)                    | ACC: 0.7581 ± 0.0129
+
+
+Cell 22 STREAM:
+  (200,)                    | ACC: 0.7650 ± 0.0200
+
+
+Cell 22 STREAM:
+  (100, 50)                 | ACC: 0.7687 ± 0.0155
+
+
+Cell 22 STREAM:
+  (100, 100)                | ACC: 0.7683 ± 0.0164
+
+
+Cell 22 STREAM:
+  (200, 100)                | ACC: 0.7646 ± 0.0211
+
+
+Cell 22 STREAM:
+  (100, 50, 25)             | ACC: 0.7687 ± 0.0202
+
+
+Cell 22 STREAM:
+  (200, 100, 50)            | ACC: 0.7727 ± 0.0205
+
+
+Cell 22 STREAM:
+  (100, 100, 100)           | ACC: 0.7780 ± 0.0128
+
+
+Cell 23 RESULT:
+<Figure size 1320x600 with 1 Axes>
+
+Cell 23 STREAM:
+
+✅ Najlepsza architektura: (100, 100, 100)
+   Dokładność: 0.7780 ± 0.0128
+
+
+Cell 24 STREAM:
+=== Eksperyment 2: Wpływ funkcji aktywacji ===
+Użyta architektura: (100, 100, 100)
+
+
+
+Cell 24 STREAM:
+  relu         | ACC: 0.7780 ± 0.0128
+
+
+Cell 24 STREAM:
+  tanh         | ACC: 0.7648 ± 0.0152
+
+
+Cell 24 STREAM:
+  logistic     | ACC: 0.7401 ± 0.0171
+
+
+Cell 24 RESULT:
+<Figure size 840x480 with 1 Axes>
+
+Cell 25 STREAM:
+=== Eksperyment 3: Wpływ learning rate ===
+Użyta funkcja aktywacji: relu
+
+
+
+Cell 25 STREAM:
+  lr=0.00010 | ACC: 0.7498 ± 0.0156
+
+
+Cell 25 STREAM:
+  lr=0.00100 | ACC: 0.7780 ± 0.0128
+
+
+Cell 25 STREAM:
+  lr=0.00500 | ACC: 0.7717 ± 0.0093
+
+
+Cell 25 STREAM:
+  lr=0.01000 | ACC: 0.7720 ± 0.0183
+
+
+Cell 25 STREAM:
+  lr=0.05000 | ACC: 0.7577 ± 0.0199
+
+
+Cell 25 RESULT:
+<Figure size 960x480 with 1 Axes>
+
+Cell 27 STREAM:
+=== Grid Search + Walidacja Krzyżowa (5-fold) ===
+Uwaga: może zająć 3-7 minut...
+
+Fitting 5 folds for each of 48 candidates, totalling 240 fits
+
+
+Cell 27 STREAM:
+
+✅ Grid Search zakończony!
+   Przetestowano konfiguracji: 48
+
+🏆 Najlepsza konfiguracja:
+   activation: relu
+   alpha: 0.001
+   hidden_layer_sizes: (200, 100)
+   learning_rate_init: 0.005
+
+   Dokładność CV: 0.7827
+
+
+Cell 28 STREAM:
+=== Top 15 konfiguracji Grid Search ===
+
+
+Cell 28 RESULT:
+   param_hidden_layer_sizes param_activation  param_learning_rate_init  \
+0                (200, 100)             relu                     0.005   
+1             (100, 50, 25)             relu                     0.001   
+2             (100, 50, 25)             relu                     0.001   
+3                 (100, 50)             relu                     0.001   
+4             (100, 50, 25)             relu                     0.005   
+5                 (100, 50)             tanh                     0.005   
+6             (100, 50, 25)             relu                     0.005   
+7                 (100, 50)             relu                     0.001   
+8                (200, 100)             relu                     0.001   
+9                (200, 100)             relu                     0.001   
+10               (200, 100)             relu                     0.001   
+11            (100, 50, 25)             relu                     0.005   
+12               (100, 100)             tanh                     0.005   
+13                (100, 50)             tanh                     0.005   
+14               (100, 100)             tanh                     0.005   
+
+    param_alpha  mean_test_score  std_test_score  rank_test_score  
+0        0.0010           0.7827          0.0080                1  
+1        0.0010           0.7796          0.0175                2  
+2        0.0001           0.7777          0.0098                3  
+3        0.0010           0.7775          0.0172                4  
+4        0.0010           0.7775          0.0117                5  
+5        0.0001           0.7774          0.0094                6  
+6        0.0100           0.7772          0.0102                7  
+7        0.0100           0.7770          0.0177                8  
+8        0.0100           0.7758          0.0138                9  
+9        0.0010           0.7755          0.0199               10  
+10       0.0001           0.7753          0.0195               11  
+
+Cell 28 RESULT:
+<Figure size 720x480 with 2 Axes>
+
+Cell 30 STREAM:
+=== Finalny model (optymalne hiperparametry) ===
+  activation: relu
+  alpha: 0.001
+  hidden_layer_sizes: (200, 100)
+  learning_rate_init: 0.005
+
+=== Wyniki na zbiorze TESTOWYM ===
+  Accuracy:  0.8019
+  F1-score:  0.8000
+  ROC-AUC:   0.8587
+
+Szczegółowy raport:
+              precision    recall  f1-score   support
+
+   Słabe (0)       0.74      0.69      0.71       334
+   Dobre (1)       0.83      0.87      0.85       595
+
+    accuracy                           0.80       929
+   macro avg       0.79      0.78      0.78       929
+weighted avg       0.80      0.80      0.80       929
+
+
+
+Cell 31 RESULT:
+<Figure size 1920x1200 with 5 Axes>
+
+Cell 31 STREAM:
+💾 Wykres zapisany jako mlp_evaluation.png
+
+
+Cell 32 STREAM:
+=== Porównanie modeli ===
+
+
+Cell 32 RESULT:
+                                         Accuracy  F1 (weighted)  ROC-AUC
+Model                                                                    
+Model bazowy (100,50) / ReLU / lr=0.001    0.7858         0.7838   0.8365
+Model optymalny (Grid Search)              0.8019         0.8000   0.8587
+
+Cell 32 RESULT:
+<Figure size 1080x600 with 1 Axes>
+
+Cell 34 STREAM:
+=== Demonstracja predykcji dla przykładowych win ===
+
+🍷❌ Przykład: "Dobre" wino (wzorcowe)
+   Predykcja:     SŁABE (klasa 0)
+   Prawdopodobieństwo klasy 0 (słabe): 0.5753
+   Prawdopodobieństwo klasy 1 (dobre): 0.4247
+
+🍷❌ Przykład: "Słabe" wino (wzorcowe)
+   Predykcja:     SŁABE (klasa 0)
+   Prawdopodobieństwo klasy 0 (słabe): 1.0000
+   Prawdopodobieństwo klasy 1 (dobre): 0.0000
+
+
+
+Cell 35 STREAM:
+=================================================================
+               PODSUMOWANIE PROJEKTU
+=================================================================
+
+1. DANE
+   • Dataset: UCI Wine Quality (czerwone + białe wino)
+   • Liczba próbek po preprocessingu: 6193
+   • Liczba cech wejściowych: 16 (11 oryginalnych + 4 inżynieryjne + typ)
+   • Problem: binarna klasyfikacja (dobre/słabe wino, próg = 6)
+
+2. PREPROCESSING
+   • Usunięcie outlierów (IQR, faktor=3.0)
+   • Inżynieria cech: 4 nowe cechy (relacje fizykochemiczne)
+   • Normalizacja: StandardScaler (fit tylko na danych treningowych)
+
+3. WYNIKI
+   • Model bazowy:    Accuracy = 0.7858  |  AUC = 0.8365
+   • Model optymalny: Accuracy = 0.8019  |  AUC = 0.8587
+   • Poprawa:         +1.61 pp
+
+4. WNIOSKI
+   • Zawartość alkoholu i kwasowość lotna to najważniejsze predyktory
+   • Regularyzacja L2 (alpha) istotnie ogranicza przeuczenie
+   • Grid Search z CV dał poprawę względem modelu bazowego
+   • ReLU przewyższa funkcje sigmoidy i tangens dla tego problemu
+   • Inżynieria cech poprawia generalizację modelu
+
+=================================================================
